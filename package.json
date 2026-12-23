@@ -1,0 +1,58 @@
+{
+  "name": "tamas-cli",
+  "version": "2.0.0",
+  "description": "TAMAS — a local-first AI agent platform with a terminal, a GUI and a visual workflow editor on one shared core.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "tamas": "dist/cli.js"
+  },
+  "main": "dist/main.js",
+  "files": [
+    "dist",
+    "web",
+    "skills",
+    "scripts",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "tamas.config.example.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "cli",
+    "gui",
+    "workflow",
+    "automation",
+    "llm",
+    "ollama",
+    "terminal",
+    "coding-agent",
+    "mcp"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "chalk": "^6.0.1",
+    "commander": "^15.0.0",
+    "highlight.js": "^11.12.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

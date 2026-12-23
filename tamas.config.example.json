@@ -1,0 +1,75 @@
+{
+  "activeProvider": "ollama",
+  "activeModel": "qwen3:4b",
+  "activeAgent": "general",
+
+  "providers": {
+    "ollama": { "type": "ollama", "baseUrl": "http://localhost:11434", "local": true },
+    "lmstudio": { "type": "openai-compatible", "baseUrl": "http://localhost:1234/v1", "local": true },
+    "openai": { "type": "openai-compatible", "baseUrl": "https://api.openai.com/v1", "apiKeyEnv": "OPENAI_API_KEY", "defaultModel": "gpt-4.1" },
+    "anthropic": { "type": "anthropic", "baseUrl": "https://api.anthropic.com", "apiKeyEnv": "ANTHROPIC_API_KEY", "defaultModel": "claude-sonnet-4-5" },
+    "gemini": { "type": "gemini", "apiKeyEnv": "GEMINI_API_KEY", "defaultModel": "gemini-2.5-flash" },
+    "my-gateway": {
+      "type": "openai-compatible",
+      "baseUrl": "https://llm.example.com/v1",
+      "apiKeyEnv": "MY_GATEWAY_KEY",
+      "headers": { "x-team": "platform" }
+    }
+  },
+
+  "permissions": {
+    "mode": "ask",
+    "trustedCommands": ["npm test", "npm run build", "git status"],
+    "trustedTools": [],
+    "protectedPatterns": ["secrets/**", "*.kdbx"],
+    "extraAllowedPaths": []
+  },
+
+  "context": {
+    "maxTokens": 32768,
+    "compactThreshold": 0.75,
+    "autoRetrieve": true,
+    "retrieveTopK": 3,
+    "projectFiles": ["TAMAS.md", "AGENTS.md"]
+  },
+
+  "agents": {
+    "coding": { "maxSteps": 60 },
+    "research": { "provider": "gemini", "model": "gemini-2.5-flash" },
+    "planning": { "systemPromptAppend": "Prefer plans with at most 8 steps." }
+  },
+
+  "tools": {
+    "custom": {
+      "changed_files": {
+        "description": "List files changed relative to HEAD (git status --porcelain)",
+        "command": "git status --porcelain",
+        "timeoutSeconds": 30
+      },
+      "grep_todo": {
+        "description": "Find TODO/FIXME comments mentioning a term",
+        "command": "grep -rn --exclude-dir=node_modules --exclude-dir=.git -i ${term} . | head -n 50",
+        "args": {
+          "term": { "type": "string", "description": "word to look for", "required": true }
+        },
+        "timeoutSeconds": 60
+      }
+    }
+  },
+
+  "pricing": {
+    "openai/gpt-4.1": { "input": 2.0, "output": 8.0 },
+    "anthropic/claude-sonnet-4-5": { "input": 3.0, "output": 15.0 }
+  },
+
+  "search": { "provider": "tavily", "maxResults": 5 },
+
+  "mcp": {
+    "servers": {
+      "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "."] },
+      "remote-example": { "url": "https://mcp.example.com/mcp", "disabled": true }
+    }
+  },
+
+  "ui": { "animation": true, "showThinking": false, "showUsage": true }
+}

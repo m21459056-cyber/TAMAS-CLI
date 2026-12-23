@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 *.log
 npm-debug.log*
@@ -155,3 +155,25 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+node_modules/
+dist/
+*.tgz
+.tamas/sessions/
+.tamas/exports/
+.env
+.env.*
+!.env.example
+secrets.json
+coverage/
+
+
+# TAMAS local data and generated audit files
+.tamas/sessions/
+.tamas/exports/
+secrets.json
+PROJECT_DUMP.txt
+dump-parts/
+TAMAS_*_AUDIT.txt
+TAMAS_VALIDATION.txt
+NPM_PACK_AUDIT.json

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAMAS GUI</title>
+  <link rel="stylesheet" href="/shared/theme.css" />
+  <link rel="stylesheet" href="/gui/gui.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="mark">T</span>TAMAS <small>GUI</small></div>
+      <span id="conn" class="pill"><span class="dot"></span><span id="conn-text">connecting</span></span>
+      <div class="toolbar">
+        <select id="provider" class="input slim" title="Provider"></select>
+        <select id="model" class="input slim" title="Model"></select>
+        <select id="agent" class="input slim" title="Agent"></select>
+        <select id="mode" class="input slim" title="Permission mode">
+          <option value="ask">permissions: ask</option>
+          <option value="restricted">permissions: restricted</option>
+          <option value="trusted">permissions: trusted</option>
+        </select>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn sm" id="btn-doctor" title="Run diagnostics">Doctor</button>
+      <button class="btn sm" id="btn-open-flow" title="Open TAMAS Flow">Flow ↗</button>
+      <button class="btn primary sm" id="btn-new-session">New session</button>
+    </header>
+
+    <aside class="sidebar panel">
+      <div class="panel-head">Explorer</div>
+      <div class="tree" id="tree"></div>
+      <div class="panel-head">Sessions <button class="btn sm ghost" id="btn-refresh-sessions">⟳</button></div>
+      <div class="list" id="sessions"></div>
+      <div class="panel-head">Memory</div>
+      <div class="memory" id="memory"></div>
+    </aside>
+
+    <main class="chat panel">
+      <div class="chat-scroll" id="msg-scroll">
+        <div id="messages"></div>
+        <div id="activity" class="activity"></div>
+      </div>
+      <div class="composer">
+        <textarea id="input" class="input" rows="2" placeholder="Ask TAMAS to build, explain, debug or review…  (@path to include a file)"></textarea>
+        <div class="composer-actions">
+          <span class="dim" id="composer-hint">Enter to send · Shift+Enter for a new line</span>
+          <button class="btn danger sm hidden" id="btn-stop">Stop</button>
+          <button class="btn primary" id="btn-send">Send</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="details panel">
+      <div class="tabs" id="detail-tabs">
+        <button class="tab active" data-tab="files">Files</button>
+        <button class="tab" data-tab="usage">Usage</button>
+        <button class="tab" data-tab="tools">Tools</button>
+        <button class="tab" data-tab="tasks">Tasks</button>
+        <button class="tab" data-tab="providers">Providers</button>
+        <button class="tab" data-tab="session">Session</button>
+      </div>
+      <div class="tab-body" id="file-pane">
+        <div class="row"><span class="dim" id="file-name">No file open</span><div class="spacer"></div><button class="btn sm" id="btn-save" disabled>Save</button></div>
+        <textarea id="editor" class="input mono editor" placeholder="Open a file from the explorer to view or edit it." spellcheck="false"></textarea>
+      </div>
+      <div class="tab-body hidden" id="usage-pane"><div id="usage"></div></div>
+      <div class="tab-body hidden" id="tools-pane"><div id="tools"></div></div>
+      <div class="tab-body hidden" id="tasks-pane"><div id="tasks"></div></div>
+      <div class="tab-body hidden" id="providers-pane"><div id="providers"></div></div>
+      <div class="tab-body hidden" id="session-pane"><div id="session-info"></div></div>
+    </aside>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+  <script type="module" src="/gui/gui.js"></script>
+</body>
+</html>
